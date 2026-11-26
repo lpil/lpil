@@ -122,9 +122,10 @@ fn process_note(note: ankiconnect.NoteInfo) {
     True -> io.println("  edited: " <> normalised)
     False -> Nil
   }
-  let assert Ok(answer) = input.input("add audio? [Yn] ")
-  let skip = answer != "" && answer != "y"
-  use <- bool.guard(skip, Nil)
+
+  // let assert Ok(answer) = input.input("add audio? [Yn] ")
+  // let skip = answer != "" && answer != "y"
+  // use <- bool.guard(skip, Nil)
 
   io.println("  Synthesizing")
   let synthesised =
