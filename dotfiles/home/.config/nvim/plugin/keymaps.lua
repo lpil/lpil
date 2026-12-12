@@ -77,3 +77,15 @@ vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left wind
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+
+-- gQ restores the last multicursor sussion if not in one.
+-- Otherwise, exit the multicursor session.
+vim.keymap.set("n", "gQ", function()
+  local ns = vim.api.nvim_get_namespaces()["nvim.multicursor"]
+
+  if ns and #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  else
+    vim.api.nvim_feedkeys("gQ", "n", false)
+  end
+end)
