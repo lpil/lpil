@@ -112,45 +112,57 @@ pub fn current_working_directory() -> Result(String, FileError) {
 fn get_cwd() -> Result(Charlist, os.PosixError)
 
 // TODO: document
-// TODO: test
 // TODO: implement
 pub fn change_working_directory(
   path: String,
   capability: Capability,
 ) -> Result(Nil, FileError) {
-  use <- check_capability(capability, path, Read)
-  unrestricted_cd(path)
+  let operation = Open
+  use <- check_capability(capability, path, operation)
+  case unrestricted_cd(path) {
+    Ok(Nil) -> Ok(Nil)
+    Error(code) -> Error(OperationFailed(code:, path:, operation:))
+  }
 }
 
 // TODO: document
-// TODO: test
 pub fn read_bits(
   path: String,
   capability: Capability,
 ) -> Result(BitArray, FileError) {
-  use <- check_capability(capability, path, Read)
-  unrestricted_read_bits(path)
+  let operation = Read
+  use <- check_capability(capability, path, operation)
+  case unrestricted_read_bits(path) {
+    Ok(data) -> Ok(data)
+    Error(code) -> Error(OperationFailed(code:, path:, operation:))
+  }
 }
 
 // TODO: write bit needs to ensure the bits are byte aligned
 
 // TODO: document
-// TODO: test
 pub fn write(
   path: String,
   capability: Capability,
   contents: String,
 ) -> Result(Nil, FileError) {
-  use <- check_capability(capability, path, Write)
-  unrestricted_write(path, contents)
+  let operation = Write
+  use <- check_capability(capability, path, operation)
+  case unrestricted_write(path, contents) {
+    Ok(data) -> Ok(data)
+    Error(code) -> Error(OperationFailed(code:, path:, operation:))
+  }
 }
 
 // TODO: document
-// TODO: test
 // TODO: implement in Gleam rather than Erlang to avoid using the file server
 pub fn delete(path: String, capability: Capability) -> Result(Nil, FileError) {
-  use <- check_capability(capability, path, Delete)
-  unrestricted_delete(path)
+  let operation = Delete
+  use <- check_capability(capability, path, operation)
+  case unrestricted_delete(path) {
+    Ok(data) -> Ok(data)
+    Error(code) -> Error(OperationFailed(code:, path:, operation:))
+  }
 }
 
 fn check_capability(
@@ -165,16 +177,19 @@ fn check_capability(
 }
 
 @external(erlang, "gloss_ffi", "cd")
-fn unrestricted_cd(path: String) -> Result(Nil, FileError)
+fn unrestricted_cd(path: String) -> Result(Nil, os.PosixError)
 
 @external(erlang, "gloss_ffi", "read")
-fn unrestricted_read_bits(path: String) -> Result(BitArray, FileError)
+fn unrestricted_read_bits(path: String) -> Result(BitArray, os.PosixError)
 
 @external(erlang, "gloss_ffi", "write")
-fn unrestricted_write(path: String, contents: String) -> Result(Nil, FileError)
+fn unrestricted_write(
+  path: String,
+  contents: String,
+) -> Result(Nil, os.PosixError)
 
 @external(erlang, "gloss_ffi", "delete")
-fn unrestricted_delete(path: String) -> Result(Nil, FileError)
+fn unrestricted_delete(path: String) -> Result(Nil, os.PosixError)
 
 type Charlist
 

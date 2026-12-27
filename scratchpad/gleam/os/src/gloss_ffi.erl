@@ -42,13 +42,13 @@ write(Path, Contents) ->
     posix_result(prim_file:write_file(Path, Contents)).
 
 delete(Path) ->
-    posix_result(file:del_dir_r(Path, [raw])).
+    posix_result(file:del_dir_r(Path)).
 
 read(Path) ->
     posix_result(prim_file:read_file(Path)).
 
 cd(Path) ->
-    posix_result(prim_file:change_directory(Path)).
+    posix_result(prim_file:set_cwd(Path)).
 
 posix_result(Result) ->
     case Result of
