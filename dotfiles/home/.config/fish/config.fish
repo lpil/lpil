@@ -118,7 +118,7 @@ end
 
 set --export RUSTUP_HOME "$HOME/.local/share/rustup"
 set --export CARGO_HOME "$HOME/.local/share/cargo"
-fish_add_path "$CARGO_HOME/bin"
+fish_add_path --append "$CARGO_HOME/bin"
 
 # asdf version manager
 set --export ASDF_DATA_DIR "$HOME/.local/share/asdf"
