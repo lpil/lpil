@@ -1,2 +1,2 @@
 #!/bin/sh
-curl "https://wttr.in/${1-}"
+curl --silent "https://wttr.in/${1-}" | head -n -1
