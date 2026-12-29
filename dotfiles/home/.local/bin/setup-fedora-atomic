@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+
+echo Nevermind, this is more documentation than a runnable script
+exit 1
+
+# Install rpm packages
+rpm-ostree install --idempotent --allow-interactive --apply-live \
+  bubblewrap \
+  fish \
+  git \
+  git-absorb \
+  git-delta \
+  neovim \
+  rustup \
+  snapper \
+  stow \
+  syncthing \
+  tailscale \
+  tokei
+
+# ssh keys
+
+# dotfiles
+
+# Tailscale VPN
+systemctl enable tailscaled --now
+tailscale up
+
+# Syncthing data replication
+# Configuration currently done via the GUI on http://localhost:8384/
+systemctl enable --now "syncthing@$USER.service"
+
+# Snapper filesystem snapshots
+snapper -c home create-config /var/home
+systemctl enable --now snapper-timeline.timer
+systemctl enable --now snapper-cleanup.timer
+
+# Bubblewrap script
+
+# Harden flatpaks
+
+# Signal, whatsapp, obsidian
+
+# usbguard
+
+# btrfs scrub
+
